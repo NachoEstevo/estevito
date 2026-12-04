@@ -2,6 +2,102 @@
 // Content is based on src/data/projects.js and the portfolio's project case studies.
 (() => {
   const projects = {
+    clearline: {
+      title: 'Clearline',
+      url: 'https://github.com/NachoEstevo/clearline',
+      es: {
+        role: 'Infraestructura fintech · Prototipo',
+        summary: 'Dos tarjetas intentan gastar el mismo saldo al mismo tiempo.',
+        paragraphs: [
+          'Clearline simula la emisión de tarjetas corporativas multidivisa. La autorización en tiempo real decide si hay saldo disponible y registra la reserva en un ledger de doble partida.',
+          'La consola permite probar pagos y revisar cómo se concilian las autorizaciones, los movimientos del ledger y los archivos de compensación.',
+        ],
+        focus: 'Autorización de tarjetas · Ledger de doble partida · Conciliación',
+        action: 'Ver el código en GitHub',
+      },
+      en: {
+        role: 'Fintech infrastructure · Prototype',
+        summary: 'Two cards try to spend the same balance at the same time.',
+        paragraphs: [
+          'Clearline simulates multi-currency corporate card issuing. Real-time authorization checks the available balance and records the hold in a double-entry ledger.',
+          'The operator console lets you try payments and inspect how authorizations, ledger entries, and clearing files reconcile.',
+        ],
+        focus: 'Card authorization · Double-entry ledger · Reconciliation',
+        action: 'View code on GitHub',
+      },
+    },
+    'settlement-lab': {
+      title: 'Settlement Lab',
+      url: 'https://github.com/NachoEstevo/settlement-lab',
+      es: {
+        role: 'Fintech · Laboratorio reproducible',
+        summary: 'Tres bancos, tres pagos y un solo lote.',
+        paragraphs: [
+          'Tres bancos tienen 20 de saldo y cada uno debe pagar 100 al siguiente. Una liquidación conjunta permite completar los tres pagos y dejar a cada banco con sus 20.',
+          'El laboratorio deja ejecutar ese caso y observar qué pasa si un pago se cancela al confirmar el lote o si la base pierde su nodo primario. Un verificador puede reproducir el historial resultante.',
+        ],
+        focus: 'Liquidez · Liquidación por lotes · Consistencia transaccional',
+        action: 'Ver el código en GitHub',
+      },
+      en: {
+        role: 'Fintech · Reproducible lab',
+        summary: 'Three banks, three payments, one batch.',
+        paragraphs: [
+          'Three banks have 20 units of cash, and each owes 100 to the next. Settling them together clears all three payments and leaves each bank with its original 20.',
+          'The lab runs that scenario and lets you observe what happens if a payment is canceled as the batch commits or if the database loses its primary. A verifier can replay the resulting history.',
+        ],
+        focus: 'Liquidity · Batch settlement · Transactional consistency',
+        action: 'View code on GitHub',
+      },
+    },
+    turntrace: {
+      title: 'Turntrace',
+      url: 'https://github.com/NachoEstevo/turntrace',
+      es: {
+        role: 'Herramientas para agentes de voz · CLI',
+        summary: 'El agente confirma el jueves. El proveedor reservó el martes.',
+        paragraphs: [
+          'Turntrace reproduce ese error con un reloj virtual y eventos de una llamada, el agente, el proveedor y el reproductor de audio.',
+          'La herramienta explora distintos órdenes de entrega, encuentra qué par de eventos cambia el resultado y guarda ambos recorridos como JSON reproducible.',
+        ],
+        focus: 'Depuración determinista · Agentes de voz · Reproducción de eventos',
+        action: 'Ver el código en GitHub',
+      },
+      en: {
+        role: 'Voice agent tooling · CLI',
+        summary: 'The agent confirms Thursday. The provider booked Tuesday.',
+        paragraphs: [
+          'Turntrace reproduces the failure on a virtual clock with events from a caller, an agent, a booking provider, and an audio player.',
+          'It explores delivery orders, isolates the pair of events that changes the outcome, and saves both runs as replayable JSON.',
+        ],
+        focus: 'Deterministic debugging · Voice agents · Event replay',
+        action: 'View code on GitHub',
+      },
+    },
+    audiofx: {
+      title: 'AudioFX',
+      url: 'https://github.com/NachoEstevo/audiofx',
+      es: {
+        role: 'Herramientas de producción · Audio',
+        summary: 'Del estudio de sonido a FFmpeg.',
+        paragraphs: [
+          'AudioFX reúne un estudio web y una CLI para probar y encadenar efectos de sonido para video. Podés ajustar un efecto, escucharlo y exportar la misma cadena de filtros que usa la vista previa.',
+          'Las cadenas se pueden usar desde FFmpeg, Remotion o un script de render. El repositorio incluye herramientas para que agentes de código elijan y apliquen efectos.',
+        ],
+        focus: 'Diseño sonoro · Filtros de FFmpeg · Automatización de video',
+        action: 'Ver el código en GitHub',
+      },
+      en: {
+        role: 'Production tools · Audio',
+        summary: 'From sound design studio to FFmpeg.',
+        paragraphs: [
+          'AudioFX provides a web studio and a CLI for previewing and chaining sound effects for video. You can adjust an effect, listen to it, and export the same filter chain used in the preview.',
+          'The chains work with FFmpeg, Remotion, or a render script. The repository includes tools that help coding agents choose and apply effects.',
+        ],
+        focus: 'Sound design · FFmpeg filters · Video automation',
+        action: 'View code on GitHub',
+      },
+    },
     vocero: {
       title: 'Vocero',
       url: 'mailto:igestevo@gmail.com',
@@ -446,6 +542,9 @@
     if (id === activeId) return;
     const nextLink = links.find(link => link.dataset.project === id);
     if (!nextLink) return;
+    if (nextLink.closest('#more-projects[hidden]')) {
+      nextLink.dispatchEvent(new Event('cv:reveal-project', { bubbles: true }));
+    }
     const currentRevision = ++revision;
     document.dispatchEvent(new Event('cv:interaction'));
     const image = nextLink.querySelector('.project-image');

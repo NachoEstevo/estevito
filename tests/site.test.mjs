@@ -60,7 +60,7 @@ test('profile media stays within the combined 50 KB budget', () => {
 test('responsive project sources exist and retain originals for the reader', () => {
   const html = read('index.html');
   const sets = [...html.matchAll(/srcset="([^"]+)"/g)];
-  assert.equal(sets.length, 9);
+  assert.equal(sets.length, 13);
   for (const [, set] of sets) {
     const sources = set.split(',').map(candidate => candidate.trim().split(/\s+/)[0]);
     assert.equal(sources.length, 2);

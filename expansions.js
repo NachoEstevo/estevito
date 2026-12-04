@@ -24,6 +24,9 @@
   }
   const projectsButton = document.querySelector('[data-i18n="allProjects"]');
   const projectsRegion = document.querySelector('#more-projects');
+  const moreGrid = projectsRegion.querySelector('.project-grid');
+  const afterVueltito = [...moreGrid.querySelectorAll('[data-after-vueltito]')];
+  const vocero = moreGrid.querySelector('[data-project="vocero"]').closest('.project');
   const mobileProjects = matchMedia('(max-width: 600px)');
   const featuredGrid = projectsRegion.previousElementSibling;
   const aceleraCard = projectsRegion.querySelector('[data-project="acelera"]').closest('.project');
@@ -43,6 +46,7 @@
   const hackathonSection = document.querySelector(
     '[aria-labelledby="experiments-heading"]'
   );
+  const vueltito = hackathonSection.querySelector('[data-project="vueltito"]').closest('.project');
   const additionalCards = [...hackathonSection.querySelectorAll('.project')].map(card => {
     const marker = document.createComment('project position');
     card.before(marker);
@@ -75,6 +79,23 @@
       ? 'More photographs'
       : 'Más fotografías';
   }
+  function setProjectsOpen(open) {
+    projectsOpen = open;
+    if (open) {
+      moreGrid.append(...additionalCards.map(({ card }) => card), vocero);
+      vueltito.after(...afterVueltito);
+    } else {
+      additionalCards.forEach(({ card, marker }) => marker.after(card));
+    }
+    hackathonSection.hidden = open;
+    projectsButton.setAttribute('aria-expanded', String(open));
+    labels();
+  }
+  projectsRegion.addEventListener('cv:reveal-project', () => {
+    if (projectsOpen) return;
+    setProjectsOpen(true);
+    projectsRegion.hidden = false;
+  });
   projectsButton.addEventListener('click', async event => {
     event.preventDefault();
     if (busyProjects) return;
@@ -82,20 +103,7 @@
     try {
       document.dispatchEvent(new Event('cv:interaction'));
       await window.cvProjects?.close();
-      projectsOpen = !projectsOpen;
-      if (projectsOpen) {
-        additionalCards.forEach(({ card }) =>
-          projectsRegion.querySelector('.project-grid').append(card)
-        );
-        const vocero = projectsRegion.querySelector('[data-project="vocero"]').closest('.project');
-        projectsRegion.querySelector('.project-grid').append(vocero);
-        hackathonSection.hidden = true;
-      } else {
-        additionalCards.forEach(({ card, marker }) => marker.after(card));
-        hackathonSection.hidden = false;
-      }
-      projectsButton.setAttribute('aria-expanded', String(projectsOpen));
-      labels();
+      setProjectsOpen(!projectsOpen);
       if (projectsOpen) {
         projectsRegion.hidden = false;
         projectsRegion.querySelectorAll('img').forEach(image => {
@@ -106,7 +114,7 @@
         // height animation start in the same task, before real cards can paint.
         document.dispatchEvent(
           new CustomEvent('cv:generate', { detail: {
-            element: projectsRegion.querySelector('.project-grid'),
+            element: moreGrid,
             parent: projectsRegion,
           } })
         );
