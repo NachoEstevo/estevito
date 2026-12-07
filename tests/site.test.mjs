@@ -26,6 +26,16 @@ test('interaction scripts ship as one deferred bundle in their original order', 
   assert.ok(statSync(new URL('site.min.js', root)).size < 70_000);
 });
 
+test('expanded gallery does not repeat a featured photograph', () => {
+  const featured = new Set(
+    [...read('index.html').matchAll(/data-story="(\d+)"/g)].map(([, id]) => Number(id))
+  );
+  const { photos } = JSON.parse(read('data/photos.json'));
+  for (const { id } of photos) {
+    assert.ok(!featured.has(id), `Featured photo ${id} appears in the expanded gallery`);
+  }
+});
+
 test('replacement gallery photos have optimized local files and bilingual captions', () => {
   const photos = JSON.parse(read('data/photos.json')).photos;
   assert.equal(new Set(photos.map(photo => photo.id)).size, photos.length);

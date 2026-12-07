@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const key = process.env.PEXELS_API_KEY;
 if (!key) throw new Error('Set PEXELS_API_KEY before refreshing photos');
 const ids = [
-  39729580, 13203424, 36940515, 36958107, 36958106, 33259732, 36920213, 36958103,
+  39729580, 36940515, 36958107, 36958106, 33259732, 36920213, 36958103,
   36958102,
 ];
 const existing = JSON.parse(

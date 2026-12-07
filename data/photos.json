@@ -16,20 +16,6 @@
       }
     },
     {
-      "id": 13203424,
-      "src": "https://images.pexels.com/photos/13203424/pexels-photo-13203424.jpeg?auto=compress&cs=tinysrgb&w=700",
-      "full": "https://images.pexels.com/photos/13203424/pexels-photo-13203424.jpeg?auto=compress&cs=tinysrgb&w=1800",
-      "url": "https://www.pexels.com/photo/13203424/",
-      "alt": "Ruta entre montañas — Ignacio Estevo",
-      "author": "Ignacio Estevo",
-      "width": 160,
-      "height": 242,
-      "caption": {
-        "es": "El Chaltén, Argentina",
-        "en": "El Chaltén, Argentina"
-      }
-    },
-    {
       "id": 36940515,
       "src": "./assets/photos/36940515-thumb.webp",
       "full": "./assets/photos/36940515-full.webp",
