@@ -26,6 +26,29 @@ test('interaction scripts ship as one deferred bundle in their original order', 
   assert.ok(statSync(new URL('site.min.js', root)).size < 70_000);
 });
 
+test('the landing shows content directly without a drawing runtime', () => {
+  assert.doesNotMatch(read('index.html'), /gen-boot|data-gen-pending|generative\.min/);
+  assert.doesNotMatch(read('site.min.js'), /cv:generate/);
+  assert.doesNotMatch(read('site.min.css'), /\.t-tig|\.t-gen/);
+});
+
+test('only Rely, Atrae and Mira are featured and Kyoto opens from all projects', () => {
+  const html = read('index.html');
+  const [featured, rest] = html.split('id="more-projects"');
+  assert.deepEqual([...featured.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]),
+    ['rely', 'atrae', 'mira']);
+  assert.match(rest.split('id="experiments-heading"')[0], /data-project="kyoto"/);
+  assert.match(featured, /data-social="x"/);
+  assert.doesNotMatch(rest, /data-social="x"/);
+});
+
+test('Cardo is featured in hackathons and YieldOS remains in all projects', () => {
+  const [more, hackathons] = read('index.html').split('id="more-projects"')[1].split('id="experiments-heading"');
+  assert.match(more, /data-project="yieldos"/);
+  assert.deepEqual([...hackathons.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]),
+    ['faro', 'vueltito', 'musa', 'cardo']);
+});
+
 test('expanded gallery does not repeat a featured photograph', () => {
   const featured = new Set(
     [...read('index.html').matchAll(/data-story="(\d+)"/g)].map(([, id]) => Number(id))
@@ -67,10 +90,18 @@ test('profile media stays within the combined 50 KB budget', () => {
   assert.ok(total < 50_000);
 });
 
+test('the Pexels hover uses three lightweight previews', () => {
+  const fan = read('index.html').match(/<span class="pexels-preview"[\s\S]*?<\/a>/)[0];
+  const previews = [...fan.matchAll(/data-src="([^"]+)"/g)];
+  assert.equal(previews.length, 3);
+  const bytes = previews.reduce((sum, [, src]) => sum + statSync(new URL(src, root)).size, 0);
+  assert.ok(bytes < 40_000);
+});
+
 test('responsive project sources exist and retain originals for the reader', () => {
   const html = read('index.html');
   const sets = [...html.matchAll(/srcset="([^"]+)"/g)];
-  assert.equal(sets.length, 13);
+  assert.equal(sets.length, 15);
   for (const [, set] of sets) {
     const sources = set.split(',').map(candidate => candidate.trim().split(/\s+/)[0]);
     assert.equal(sources.length, 2);

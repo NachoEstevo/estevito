@@ -49,7 +49,7 @@ function integer(value, name) {
 
 // GitHub publishes this calendar as HTML, not as a supported JSON embed API.
 // Parse only the known aggregate fields; never render or retain upstream HTML.
-export function normalizeGithub(html, fetchedAt, username = USERNAME) {
+export function normalizeGithub(html, fetchedAt, username = USERNAME, previous) {
   if (typeof html !== 'string' || html.length > 1_000_000)
     throw new Error('Invalid GitHub calendar');
   const attrs = tag =>
@@ -68,7 +68,7 @@ export function normalizeGithub(html, fetchedAt, username = USERNAME) {
     !start ||
     !end ||
     length < 365 ||
-    length > 371 ||
+    length > 372 ||
     new Date(start + 'T00:00:00Z').getUTCDay() !== 0
   )
     throw new Error('Invalid GitHub calendar period');
@@ -119,6 +119,23 @@ export function normalizeGithub(html, fetchedAt, username = USERNAME) {
       throw new Error('Invalid GitHub calendar day');
     counts.set(date, { date, count, level });
   }
+  // On Sunday GitHub may count 54 columns but render only the last 53.
+  // Recover the omitted week only if the full series and headline reconcile below.
+  if (
+    length === 372 && counts.size === 365 &&
+    previous?.username === username && previous.metric === 'contributions' &&
+    previous.status === 'ready' && Array.isArray(previous.days)
+  ) {
+    const firstVisible = new Date(Date.parse(start) + 7 * DAY).toISOString().slice(0, 10);
+    if ([...counts.keys()].every(date => date >= firstVisible)) {
+      for (const { date, count, level } of previous.days) {
+        if (date < start || date >= firstVisible) continue;
+        if (!Number.isInteger(level) || level < 0 || level > 4 || (count === 0) !== (level === 0))
+          throw new Error('Invalid saved GitHub level');
+        counts.set(date, { date, count: integer(count, 'saved GitHub count'), level });
+      }
+    }
+  }
   const days = [...counts.values()].sort((a, b) => a.date.localeCompare(b.date));
   if (
     days.length !== length ||
@@ -159,7 +176,7 @@ export function normalizeTokscale(payload, period, fetchedAt, username = USERNAM
     !start ||
     !end ||
     length < 365 ||
-    length > 371 ||
+    length > 372 ||
     period.days !== length ||
     new Date(`${start}T00:00:00Z`).getUTCDay() !== 0
   )
@@ -230,7 +247,7 @@ async function getJson(url, fetcher) {
   return response.json();
 }
 
-async function github(fetchedAt, fetcher) {
+async function github(fetchedAt, fetcher, previous) {
   const response = await fetcher(
     'https://github.com/users/' + USERNAME + '/contributions',
     {
@@ -243,7 +260,7 @@ async function github(fetchedAt, fetcher) {
     }
   );
   if (!response.ok) throw new Error('GitHub calendar returned HTTP ' + response.status);
-  return normalizeGithub(await response.text(), fetchedAt);
+  return normalizeGithub(await response.text(), fetchedAt, USERNAME, previous);
 }
 
 export async function refreshActivity(
@@ -256,7 +273,7 @@ export async function refreshActivity(
   function preserve(name, metric) {
     failures++;
     const source = previous[name];
-    const annual = source?.period?.days >= 365 && source?.period?.days <= 371;
+    const annual = source?.period?.days >= 365 && source?.period?.days <= 372;
     const fallback =
       source?.status === 'ready' && source.metric === metric && annual
         ? { ...source, refreshFailedAt: fetchedAt }
@@ -265,7 +282,7 @@ export async function refreshActivity(
     return fallback;
   }
   const [calendar, tokens] = await Promise.allSettled([
-    github(fetchedAt, fetcher),
+    github(fetchedAt, fetcher, previous.github),
     getJson('https://tokscale.ai/api/users/' + USERNAME, fetcher),
   ]);
   result.github =

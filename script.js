@@ -103,7 +103,7 @@
         ? { '--theme-progress': ['-18%', '118%'] }
         : { opacity: [0, 1] };
       animate(root, keyframes, {
-        duration: softMask ? 1450 : 450,
+        duration: softMask ? 920 : 360,
         easing: 'cubic-bezier(.4, 0, .2, 1)',
         fill: 'forwards',
         pseudoElement: '::view-transition-new(root)',
@@ -149,33 +149,38 @@
   });
 
   const avatarButton = document.querySelector('[data-avatar]');
-  const avatarImage = avatarButton.querySelector('img');
-  let avatarIsPortrait = true;
+  const alternate = new Image(56, 56);
+  alternate.className = 'avatar avatar-alternate';
+  alternate.alt = '';
+  let showAlternate = false;
+  let decodingAvatar = false;
   function syncAvatar() {
-    avatarImage.alt = t(avatarIsPortrait ? 'portraitAlt' : 'githubAvatarAlt');
-    avatarButton.setAttribute(
-      'aria-label',
-      t(avatarIsPortrait ? 'avatarOther' : 'avatarPhoto')
-    );
-    avatarButton.title = avatarButton.getAttribute('aria-label');
+    const active = avatarButton.hasAttribute('data-alternate');
+    avatarButton.querySelector('.avatar').alt = active ? '' : t('portraitAlt');
+    alternate.alt = active ? t('githubAvatarAlt') : '';
+    avatarButton.setAttribute('aria-label', t(active ? 'avatarPhoto' : 'avatarOther'));
   }
   syncAvatar();
-  avatarButton.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    avatarIsPortrait = !avatarIsPortrait;
-    avatarImage.src = avatarIsPortrait
-      ? './assets/portrait.webp'
-      : './assets/avatar.webp';
+  avatarButton.addEventListener('click', async () => {
+    showAlternate = !showAlternate;
+    if (decodingAvatar) return;
+    if (showAlternate && !alternate.isConnected) {
+      decodingAvatar = true;
+      alternate.src = './assets/avatar.webp';
+      try {
+        await alternate.decode();
+      } catch {
+        showAlternate = false;
+        return;
+      } finally {
+        decodingAvatar = false;
+      }
+      avatarButton.querySelector('.avatar-frame').append(alternate);
+      // Start the first dissolve only after the second image is decoded and styled.
+      void alternate.offsetWidth;
+    }
+    avatarButton.toggleAttribute('data-alternate', showAlternate);
     syncAvatar();
-    animate(
-      avatarImage,
-      [
-        { opacity: 0.3, transform: 'scale(.92)' },
-        { opacity: 1, transform: 'scale(1)' },
-      ],
-      { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' }
-    );
   });
   const photoDialog = document.querySelector('.photo-dialog');
   let activePhotoLink;
@@ -233,14 +238,6 @@
       photoDialog.querySelector('img').src = link.href;
       syncPhoto();
       photoDialog.showModal();
-      animate(
-        photoDialog,
-        [
-          { opacity: 0, transform: 'translateY(6px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' }
-      );
     });
     photoDialog.addEventListener('click', event => {
       const bounds = photoDialog.getBoundingClientRect();

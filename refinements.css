@@ -43,8 +43,26 @@
 .expand-region[hidden] {
   display: none;
 }
+#more-projects {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 760ms var(--ease-layout);
+}
+#more-projects[inert] {
+  grid-template-rows: 0fr;
+  transition-duration: 640ms;
+}
+.projects-clip {
+  min-height: 0;
+}
 .more-project-grid {
   margin-top: 28px;
+  transition: opacity 300ms ease-out, transform 500ms var(--ease);
+}
+#more-projects[inert] .more-project-grid {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 240ms ease-in 240ms, transform 480ms var(--ease-layout);
 }
 .extra-photos {
   display: grid;
@@ -96,108 +114,218 @@
   height: 2px;
   background: var(--accent);
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
 }
 .intro-copy a:hover::after,
 .intro-copy a:focus-visible::after {
-  animation: brand-line 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: scaleX(1);
 }
 .intro-copy a[href*='acelera']::after {
   background: #ef783e;
 }
-@keyframes brand-line {
-  0% {
-    transform: scaleX(0);
-  }
-  35% {
-    transform: scaleX(1);
-  }
-  65% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0.15);
-  }
-}
 .contact-links .icon-button {
-  transition: transform 280ms var(--ease), background 280ms, border-color 280ms,
-    box-shadow 280ms;
+  transition: background 220ms, border-color 220ms, color 220ms,
+    transform 280ms var(--ease);
 }
-.contact-links .icon-button:hover {
-  transform: translateY(-3px);
-  background: var(--soft);
-  box-shadow: 0 7px 16px -12px var(--ink);
-}
-.contact-links .icon-button > img,
-.contact-links .icon-button > svg {
-  transition: transform 400ms var(--ease);
-}
-.contact-links .icon-button:hover > img,
-.contact-links .icon-button:hover > svg {
-  transform: rotate(-7deg) scale(1.08);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-links .icon-button > img,
+  .contact-links .icon-button > svg {
+    transition: transform 320ms var(--ease);
+  }
+  .contact-links .icon-button:hover > img,
+  .contact-links .icon-button:hover > svg {
+    transform: translateY(-1px) scale(1.06);
+  }
 }
 .contact-links .icon-button:active {
-  transform: translateY(0) scale(0.96);
+  transform: scale(.95);
+  transition-duration: 100ms;
+}
+@media (max-width: 600px) {
+  .photos-section [data-i18n='photosIntro'] {
+    display: block;
+    margin-bottom: 6px;
+  }
 }
 .social-detail-wrap {
-  position: relative;
   display: inline-flex;
+  vertical-align: baseline;
+}
+.social-detail-wrap[data-open] > .icon-button {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--green-2);
 }
 .social-popover {
   position: fixed;
-  top: 0;
-  left: 8px;
-  transform: translateY(6px);
-  width: 270px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 16px 38px #00000014;
   z-index: 20;
-  opacity: 0;
+  width: min(316px, calc(100vw - 24px));
+  padding-top: 8px;
   visibility: hidden;
-  transition: opacity 180ms, transform 260ms var(--ease), visibility 180ms;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, visibility 160ms;
 }
-.social-popover::before {
-  content: '';
-  position: absolute;
-  height: 16px;
-  bottom: 100%;
-  left: 0;
-  right: 0;
+.social-popover[data-side='above'] {
+  padding: 0 0 8px;
 }
-.social-detail-wrap:hover .social-popover,
-.social-detail-wrap:focus-within .social-popover {
-  opacity: 1;
+.social-detail-wrap[data-open] .social-popover {
   visibility: visible;
-  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
-.social-popover strong {
+.social-card {
+  display: block;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 14px 38px -12px #111a1740, 0 2px 6px #111a170a;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .social-card {
+    transform-origin: var(--dock-x) top;
+    transform: translateY(-4px) scale(.98);
+    transition: transform 260ms var(--ease);
+  }
+  [data-side='above'] .social-card {
+    transform-origin: var(--dock-x) bottom;
+    transform: translateY(4px) scale(.98);
+  }
+  [data-open] .social-card {
+    transform: none;
+  }
+}
+.social-card-header,
+.social-commit,
+.social-cost {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.social-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.social-card-header strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -.025em;
+}
+.social-card small {
   display: block;
   font-size: 12px;
-  margin-bottom: 6px;
+  color: var(--muted);
 }
-.social-popover a {
+.social-card a:hover,
+.social-detail-wrap[data-open] > .quiet-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.social-cover {
+  width: calc(100% + 20px);
+  max-width: none;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: -10px -10px 10px;
+}
+.social-cover + .social-card-header .social-avatar {
+  width: 52px;
+  height: 52px;
+  margin-top: -24px;
+}
+.social-bio {
   display: block;
-  font-size: 12px;
-  line-height: 1.5;
-  padding: 8px 0;
-  text-decoration: none;
+  color: var(--body);
+  margin-top: 12px;
+}
+.social-film {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 9px;
+  margin: 14px 0;
+}
+.social-film img {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  background: var(--soft);
+}
+.social-totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.social-metric strong {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.social-card > .social-metric {
+  display: block;
+  margin: 14px 0 10px;
+}
+.social-card > .social-metric strong {
+  line-height: 1.18;
+  font-size: 28px;
+}
+.social-card-calendar {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.social-card-calendar span {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--green-0);
+}
+.social-card-calendar [data-level='1'] { background: var(--green-1); }
+.social-card-calendar [data-level='2'] { background: var(--green-2); }
+.social-card-calendar [data-level='3'] { background: var(--green-3); }
+.social-card-calendar [data-level='4'] { background: var(--green-4); }
+.social-commit,
+.social-cost,
+.social-rank {
   border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font-size: 12px;
 }
-.social-popover a:hover {
+.social-rank {
+  margin-top: 12px;
+}
+.social-cost {
+  justify-content: space-between;
+}
+.social-commit + .social-commit {
+  margin-top: 8px;
+}
+.social-commit small {
+  font: 11px ui-monospace, Consolas, monospace;
   color: var(--accent);
 }
-.social-popover small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-}
-.social-popover p {
-  font-size: 12px;
-  line-height: 1.6;
+.social-commit span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .activity-cost {
   display: block;
@@ -225,33 +353,9 @@
   .extra-photos img {
     height: 200px;
   }
-  .social-popover {
-    width: 220px;
-  }
   .project--open .project-image {
     aspect-ratio: 1.6;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro-copy a:hover::after {
-    animation: none;
-    transform: scaleX(0.15);
-  }
-  .contact-links .icon-button,
-  .contact-links .icon-button > img,
-  .contact-links .icon-button > svg,
-  .social-popover,
-  .extra-photos img {
-    transition: none;
-  }
-}
-.intro-copy a:not([href*='acelera'])::after {
-  transition: transform 260ms var(--ease);
-}
-.intro-copy a:not([href*='acelera']):hover::after,
-.intro-copy a:not([href*='acelera']):focus-visible::after {
-  animation: none;
-  transform: scaleX(1);
 }
 @media print {
   .social-popover,
@@ -269,124 +373,6 @@
   .project--open > .project-note {
     display: block;
   }
-}
-/* A docked, generous activity card shares the icon's surface. */
-.social-popover {
-  width: min(380px, calc(100vw - 24px));
-  padding: 24px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--soft);
-  box-shadow: 0 18px 56px -22px #0004;
-  transform: none;
-  transform-origin: var(--dock-x, 50%) top;
-  transition: opacity 200ms ease, visibility 200ms;
-}
-.social-popover[data-side='above'] {
-  transform-origin: var(--dock-x, 50%) bottom;
-  transform: none;
-}
-.social-detail-wrap:hover .social-popover,
-.social-detail-wrap:focus-within .social-popover {
-  transform: none;
-}
-.social-detail-wrap > .icon-button {
-  transform: none;
-}
-.social-detail-wrap:hover > .icon-button,
-.social-detail-wrap:focus-within > .icon-button {
-  background: var(--soft);
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-.social-popover::before {
-  height: 12px;
-}
-.social-popover[data-side='above']::before {
-  top: 100%;
-  bottom: auto;
-}
-.social-card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.social-card-header img {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-}
-.social-card-header strong {
-  font-size: 16px;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-.social-card-header small {
-  font-size: 12px;
-  margin-top: 2px;
-}
-.social-card-metric {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.social-card-metric strong {
-  font-size: 27px;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  margin: 0;
-}
-.social-card-metric span {
-  font-size: 12px;
-  color: var(--muted);
-}
-.social-card-calendar {
-  display: grid;
-  grid-template-rows: repeat(7, 1fr);
-  grid-auto-flow: column;
-  grid-template-columns: repeat(20, 1fr);
-  gap: 4px;
-  margin-bottom: 18px;
-}
-.social-card-calendar span {
-  aspect-ratio: 1;
-  border-radius: 3px;
-  background: var(--green-0);
-}
-.social-card-calendar [data-level='1'] {
-  background: var(--green-1);
-}
-.social-card-calendar [data-level='2'] {
-  background: var(--green-2);
-}
-.social-card-calendar [data-level='3'] {
-  background: var(--green-3);
-}
-.social-card-calendar [data-level='4'] {
-  background: var(--green-4);
-}
-.social-popover a {
-  border: 0;
-  border-radius: 12px;
-  padding: 11px 12px;
-  margin: 0 -12px;
-  background: var(--paper);
-  font-size: 12px;
-  transform: none;
-  transition: color 180ms ease, background-color 180ms ease;
-}
-.social-popover a + a {
-  margin-top: 6px;
-}
-.social-popover .social-card-cost {
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--paper);
-  font-size: 12px;
 }
 /* Photography is a mode of this document, sharing the original image nodes. */
 .photography-mode .page {
@@ -446,7 +432,7 @@
 }
 :root[data-gallery-transition]::view-transition-group(*) {
   animation-duration: 650ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-layout);
 }
 @media (max-width: 600px) {
   .photography-mode .photo-strip {
@@ -458,45 +444,37 @@
   .photography-mode .extra-photos img {
     height: 240px;
   }
-  .social-popover {
-    padding: 20px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .social-popover {
-    transition: none;
-    transform: none;
-  }
   :root[data-gallery-transition]::view-transition-group(*) {
     animation: none;
   }
 }
 
 /* Stable crops and a single continuous project transition. */
+/* Frame the 16:9 hero above the consent bar in the original screenshot. */
 .project-link[data-project='rely'] .project-image {
-  overflow: hidden;
+  background: #f1f2f0;
+  display: grid;
+  align-items: center;
 }
 .project-link[data-project='rely'] .project-image > img {
-  width: calc(100% + 6px);
-  max-width: none;
-  object-position: left center;
-}
-.project--open .project-link:hover .project-image > img,
-:root[data-project-morph] .project-image > img {
-  transform: none;
-  transition: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
 }
 /* Opening takes its time to land; closing gets out of the way. Everything that moves
    shares one duration and curve, so the image and the page travel as a single piece. */
 :root[data-project-morph='open'] {
-  --project-morph: 520ms;
+  --project-morph: 580ms;
 }
 :root[data-project-morph='close'] {
-  --project-morph: 400ms;
+  --project-morph: 460ms;
 }
 :root[data-project-morph]::view-transition-group(*) {
   animation-duration: var(--project-morph);
-  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  animation-timing-function: var(--ease-layout);
 }
 ::view-transition-image-pair(selected-project) {
   overflow: clip;
@@ -543,10 +521,16 @@
 }
 /* A pressed card answers before the reader opens. */
 .project-image {
-  transition: transform 160ms var(--ease);
+  transition: transform 360ms var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:not(.project--open) > .project-link:hover .project-image {
+    transform: translateY(-2px);
+  }
 }
 .project:not(.project--open) > .project-link:active .project-image {
-  transform: scale(0.985);
+  transform: scale(.985);
+  transition-duration: 110ms;
 }
 :root[data-project-morph] .project-image {
   transform: none;
@@ -576,23 +560,6 @@
   --green-3: #60add4;
   --green-4: #a0dbf5;
 }
-.social-profile-copy {
-  margin: 0 0 18px;
-  color: var(--muted);
-}
-.social-profile-cover {
-  display: block;
-  width: calc(100% + 16px);
-  max-width: none;
-  height: auto;
-  object-fit: cover;
-  border-radius: 15px;
-  margin: -8px -8px 18px;
-}
-
-.project-link:hover .project-image > img {
-  transform: none;
-}
 
 /* Keep the gallery heading and return action readable on narrow phones. */
 @media (max-width: 600px) {
@@ -618,6 +585,8 @@
 }
 .photo-dialog--story[open] {
   display: grid;
+}
+.photo-dialog--story {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 24px;
   width: min(920px, 90vw);
@@ -664,7 +633,7 @@
 .photo-story-body p { margin: 0; }
 .photo-story-body p + p { margin-top: var(--ruled-line); }
 @media (max-width: 600px) {
-  .photo-dialog--story[open] {
+  .photo-dialog--story {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     width: min(420px, calc(100vw - 32px));
@@ -687,40 +656,4 @@
     margin-bottom: 12px;
   }
   .photo-dialog--story .photo-story-body { font-size: 22px; }
-}
-
-/* Compact photography profiles reuse the existing docked popover behavior. */
-.social-popover.photography-popover {
-  width: min(276px, calc(100vw - 24px));
-  padding: 18px;
-  border-radius: 22px;
-}
-.photography-popover .social-card-header {
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.photography-popover .social-card-header img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.photography-popover .social-card-header strong {
-  font-size: 14px;
-}
-.photography-popover .social-card-header small {
-  font-size: 10px;
-}
-.photography-popover .social-card-metric {
-  gap: 9px;
-  margin-bottom: 8px;
-}
-.photography-popover .social-card-metric strong {
-  font-size: 26px;
-  font-variant-numeric: tabular-nums;
-}
-.photography-popover .social-profile-copy {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
 }

@@ -126,25 +126,31 @@
       title: 'Rely',
       url: 'https://rely.business',
       es: {
-        role: 'CoFounder',
+        role: 'Cofundador',
         summary: 'Crear una empresa es el primer paso.',
         paragraphs: [
-          'Rely acompaña a quienes crean y gestionan una empresa en Estados Unidos. Reúne el proceso de apertura, los documentos de la compañía y los próximos pasos en una plataforma en español.',
-          'Como cofundador, trabajo en las decisiones de producto, las interfaces y los sistemas detrás de la plataforma. Desde la web pública y el onboarding hasta la información de la empresa, el foco está en que cada persona entienda qué está listo y qué sigue.',
+          'Cofundé Rely para que puedas abrir y manejar una empresa en Estados Unidos desde Latinoamérica. Trabajo tanto en lo que ves en pantalla como en lo que pasa con tus datos y documentos de un trámite al siguiente.',
         ],
-        focus: 'Onboarding · Gestión documental · Interfaces de producto',
-        caption: 'Web pública de Rely. El panel utiliza datos de una empresa de ejemplo.',
+        decision: {
+          title: 'Qué pasa después de abrir tu empresa',
+          story: 'Si Rely terminaba el día que te entregábamos los papeles de tu empresa, al día siguiente te tocaba empezar de cero con el banco. Y buena parte de lo que te iba a pedir ya nos lo habías contado.',
+          choice: 'Por eso organizamos Rely alrededor de cada empresa. Los datos de los socios, la actividad y los documentos quedan juntos y se pueden volver a usar. Así, cuando querés abrir una cuenta, parte de la solicitud ya está lista para que la revises.',
+        },
+        focus: 'Apertura de empresas · Documentos · Integraciones bancarias',
         action: 'Visitar Rely',
       },
       en: {
-        role: 'CoFounder',
+        role: 'Co-founder',
         summary: 'Starting a company is the first step.',
         paragraphs: [
-          'Rely helps founders form and manage a company in the United States. It brings formation, company documents and next steps together in a Spanish-language platform.',
-          'As co-founder, I work on product decisions, interfaces and the systems behind the platform. From the public website and onboarding to company information, the focus is helping people understand what is ready and what comes next.',
+          'I co-founded Rely to help people in Latin America start and run a US company. I work on the screens founders use and on how their information and documents carry over from one application to the next.',
         ],
-        focus: 'Onboarding · Document management · Product interfaces',
-        caption: 'Rely’s public website. The dashboard uses illustrative company data.',
+        decision: {
+          title: 'What happens after you start your company?',
+          story: 'If Rely ended the day we handed over your company documents, you’d be starting from scratch with the bank the next morning. And you’d already given us many of the answers.',
+          choice: 'We built a single profile for each company and reuse it across applications. That lets us fill in part of the bank application up front. You review what we filled in and add what’s missing.',
+        },
+        focus: 'Company formation · Documents · Banking integrations',
         action: 'Visit Rely',
       },
     },
@@ -153,24 +159,30 @@
       url: 'https://atrae.app',
       es: {
         role: 'Acelera · Producto, diseño e ingeniería',
-        summary: 'De un cliente ideal a una búsqueda concreta.',
+        summary: 'Encontrar a quién venderle empieza con una charla.',
         paragraphs: [
-          'Estamos construyendo Atrae para agencias y equipos comerciales. Una conversación ayuda a definir qué empresas buscan; la investigación, los contactos y las listas guardadas conviven en un mismo espacio.',
-          'Trabajo en la dirección de producto, el diseño de la interfaz y los flujos de búsqueda y enriquecimiento. La experiencia distingue los datos disponibles, los verificados y los que todavía faltan. El producto está en desarrollo.',
+          'En Atrae estamos construyendo un asistente para equipos comerciales. Le contás qué vendés y a quién, y te ayuda a encontrar empresas que podrían ser tus clientes y a decidir con quién hablar en cada una.',
         ],
-        focus: 'Agentes de IA · Búsqueda B2B · Flujos de datos',
-        caption: 'Landing y espacio de trabajo mostrados en el sitio público de Atrae.',
+        decision: {
+          title: '¿Hasta dónde dejamos que decida la IA?',
+          story: 'En una de las primeras versiones, Atrae podía comprar datos de hasta 20 personas mientras vos todavía estabas pensando a qué empresas querías venderles.',
+          choice: 'Separamos la búsqueda de la compra. Podés cambiar de idea todas las veces que quieras. Recién cuando confirmás el pedido reservamos tus créditos. Si pedís diez contactos y conseguimos siete, te cobramos siete.',
+        },
+        focus: 'IA conversacional · Búsqueda de empresas · Créditos',
         action: 'Visitar Atrae',
       },
       en: {
         role: 'Acelera · Product, design & engineering',
-        summary: 'From an ideal client to a focused search.',
+        summary: 'Finding your next customer starts with a conversation.',
         paragraphs: [
-          'We are building Atrae for agencies and sales teams. A conversation helps define the companies they want to reach; research, contacts and saved lists live in one workspace.',
-          'I work on product direction, interface design, and search and enrichment workflows. The experience distinguishes available data, verified information and missing fields. The product is in development.',
+          'At Atrae we’re building an assistant for sales teams. Tell it what you sell and who you sell to. It helps you find companies that might need your product and figure out who to talk to at each one.',
         ],
-        focus: 'AI agents · B2B search · Data workflows',
-        caption: 'Landing and product workspace shown on Atrae’s public website.',
+        decision: {
+          title: 'How much should the AI decide for you?',
+          story: 'In an early version, a search could have us buy contact details for up to 20 people before you’d picked a single company. You might still be figuring out which market to go after.',
+          choice: 'We separated research from buying contacts. You can change your mind as often as you like. We reserve credits only when you confirm an order. If you ask for ten contacts and we find seven, you pay for seven.',
+        },
+        focus: 'Conversational AI · Company search · Credits',
         action: 'Visit Atrae',
       },
     },
@@ -220,6 +232,35 @@
         ],
         focus: 'Product · Custom software · Artificial intelligence',
         action: 'Visit Acelera',
+      },
+    },
+    mira: {
+      title: 'Mira',
+      es: {
+        role: 'Producto e ingeniería',
+        summary: '¿Qué cambió en los anuncios de una marca desde la última vez que miraste?',
+        paragraphs: [
+          'Con Mira podés seguir marcas en Facebook e Instagram, comparar cómo presentan una misma oferta y guardar los anuncios que te sirven en un tablero para tu equipo.',
+        ],
+        decision: {
+          title: 'Cómo pasamos de buscar anuncios a seguir campañas',
+          story: 'Si hoy ves diez anuncios de una marca y mañana ves tres, ¿la marca frenó siete o nos llegó la lista incompleta?',
+          choice: 'Para poder responder eso, armamos un catálogo propio y guardamos cómo cambia cada marca semana a semana. Si un anuncio desaparece, esperamos a que falte en dos revisiones completas seguidas antes de avisarte. Eso lleva más tiempo, pero evita que confundas un error nuestro con una decisión de la marca.',
+        },
+        focus: 'Búsqueda de anuncios · Seguimiento de marcas · Tableros compartidos',
+      },
+      en: {
+        role: 'Product and engineering',
+        summary: 'What changed in a brand’s ads since you last checked?',
+        paragraphs: [
+          'With Mira you can follow brands on Facebook and Instagram, compare how they pitch the same offer and save useful ads to a board for your team.',
+        ],
+        decision: {
+          title: 'How we went from finding ads to tracking campaigns',
+          story: 'If a brand has ten ads today and we see three tomorrow, did it stop running seven or did we get an incomplete list?',
+          choice: 'We built a catalog that keeps a history for each brand. Before we flag an ad as missing, it has to be absent from two complete checks in a row. We’d rather tell you a little later than have you mistake a gap in our data for a change in strategy.',
+        },
+        focus: 'Ad search · Brand tracking · Shared boards',
       },
     },
     kyoto: {
@@ -326,6 +367,30 @@
         action: 'View the project',
       },
     },
+    cardo: {
+      title: 'Cardo',
+      url: 'https://cardo.cash/',
+      es: {
+        role: 'Hackathon de Cardano',
+        summary: 'En dos días armamos una fintech.',
+        paragraphs: [
+          'Queríamos que pudieras pagar un café con ADA aunque en el bar nadie supiera qué era Cardano.',
+          'Para cuando terminó el hackathon, ya podías cargar ADA en tu cuenta de Cardo sin presentar documentos y comprar una tarjeta virtual en dólares. La agregabas a Google Wallet o Apple Pay y pagabas con el celular como con cualquier otra tarjeta.',
+        ],
+        focus: 'Cardano · Pagos · Emisión de tarjetas virtuales',
+        action: 'Visitar Cardo',
+      },
+      en: {
+        role: 'Cardano Hackathon',
+        summary: 'We built a fintech in two days.',
+        paragraphs: [
+          'We wanted you to be able to buy a coffee with ADA even if nobody at the café had ever heard of Cardano.',
+          'By the end of the hackathon, you could fund your Cardo account with ADA without uploading ID and buy a virtual card in US dollars. You could add it to Google Wallet or Apple Pay and tap your phone to pay just like you would with any other card.',
+        ],
+        focus: 'Cardano · Payments · Virtual card issuance',
+        action: 'Visit Cardo',
+      },
+    },
     yieldos: {
       title: 'YieldOS',
       url: 'https://github.com/platanus-hack/platanus-hack-26-ar-team-10',
@@ -367,6 +432,7 @@
   links[0].closest('.project-grid').after(panel);
   let activeId = null;
   let sourceLink = null;
+  let cardTop = 24;
   let revision = 0;
   let animations = [];
   let focusAfterHistory = false;
@@ -393,7 +459,7 @@
     animations.push(animation);
     return animation.finished.catch(() => {});
   }
-  function renderContent(id) {
+  function renderContent(id, decisionOpen = false) {
     const project = projects[id];
     const copy = project[language()];
     const content = makeElement('div', 'project-detail-content');
@@ -423,19 +489,33 @@
     const body = makeElement('div', 'project-detail-body');
     body.append(makeElement('p', 'project-detail-summary', copy.summary));
     copy.paragraphs.forEach(paragraph => body.append(makeElement('p', null, paragraph)));
-    const external = makeElement('a', 'project-detail-external', copy.action);
-    external.href = project.url;
-    const actions = makeElement('div', 'project-detail-actions');
-    actions.append(external);
-    if (copy.status)
-      actions.append(makeElement('span', 'project-detail-status', copy.status));
     content.append(
       header,
       makeElement('p', 'project-detail-role', copy.role),
       body,
-      makeElement('p', 'project-detail-focus', copy.focus),
-      actions
+      makeElement('p', 'project-detail-focus', copy.focus)
     );
+    if (copy.decision) {
+      const { title, story, choice } = copy.decision;
+      const details = makeElement('details', 'project-decision');
+      details.open = decisionOpen;
+      details.append(
+        makeElement('summary', null, language() === 'en' ? 'Behind the product' : 'Detrás del producto'),
+        makeElement('h4', null, title),
+        makeElement('p', null, story),
+        makeElement('p', null, choice)
+      );
+      content.append(details);
+    }
+    if (project.url && copy.action) {
+      const external = makeElement('a', 'project-detail-external', copy.action);
+      external.href = project.url;
+      const actions = makeElement('div', 'project-detail-actions');
+      actions.append(external);
+      if (copy.status)
+        actions.append(makeElement('span', 'project-detail-status', copy.status));
+      content.append(actions);
+    }
     panel.replaceChildren(content);
     return { content, heading };
   }
@@ -542,13 +622,13 @@
     if (id === activeId) return;
     const nextLink = links.find(link => link.dataset.project === id);
     if (!nextLink) return;
-    if (nextLink.closest('#more-projects[hidden]')) {
+    if (nextLink.closest('#more-projects[inert]')) {
       nextLink.dispatchEvent(new Event('cv:reveal-project', { bubbles: true }));
     }
     const currentRevision = ++revision;
-    document.dispatchEvent(new Event('cv:interaction'));
     const image = nextLink.querySelector('.project-image');
     const thumbnail = image.querySelector('img');
+    const origin = image.getBoundingClientRect();
     if (thumbnail?.srcset) {
       // Always request the original in the reader, including on narrow screens.
       // It is normally warm already; on a slow connection the morph starts on time
@@ -563,6 +643,8 @@
       resetCard();
       activeId = id;
       sourceLink = nextLink;
+      // Deep links have no visible starting card. Keep their return target in view.
+      cardTop = origin.top >= 0 && origin.bottom <= innerHeight ? origin.top : 24;
       links.forEach(link =>
         link.setAttribute('aria-expanded', String(link === sourceLink))
       );
@@ -587,18 +669,24 @@
     if (focus) heading.focus({ preventScroll: true });
   }
   let closing = false;
-  async function closeProject({ focus = false } = {}) {
+  async function closeProject({ focus = false, restore = true } = {}) {
     if (!activeId || closing) return;
     closing = true;
     ++revision;
     const link = sourceLink;
+    const image = link.querySelector('.project-image');
     try {
       await morph(() => {
         panel.hidden = true;
         resetCard();
         activeId = null;
         links.forEach(item => item.setAttribute('aria-expanded', 'false'));
-      }, link.querySelector('.project-image'), 'close');
+        if (restore) {
+          const rect = image.getBoundingClientRect();
+          const top = Math.min(cardTop, Math.max(24, innerHeight - rect.height - 24));
+          window.scrollTo({ top: window.scrollY + rect.top - top, behavior: 'instant' });
+        }
+      }, image, 'close');
       if (focus) link.focus({ preventScroll: true });
     } finally {
       closing = false;
@@ -609,7 +697,7 @@
     close: async () => {
       if (!activeId) return;
       history.replaceState(null, '', `${location.pathname}${location.search}`);
-      await closeProject();
+      await closeProject({ restore: false });
     },
   };
   function requestClose() {
@@ -674,7 +762,7 @@
     const focusedClass = panel.contains(document.activeElement)
       ? document.activeElement.className
       : null;
-    renderContent(activeId);
+    renderContent(activeId, Boolean(panel.querySelector('.project-decision[open]')));
     if (focusedClass === 'project-detail-close')
       panel.querySelector('.project-detail-close').focus({ preventScroll: true });
   });

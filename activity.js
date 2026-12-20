@@ -87,7 +87,7 @@
     const end = Date.parse(`${source.period?.end}T00:00:00Z`);
     const length = source.days.length;
     if (!Number.isFinite(start) || end - start !== (length - 1) * DAY) return false;
-    if (length < 365 || length > 371 || new Date(start).getUTCDay() !== 0) return false;
+    if (length < 365 || length > 372 || new Date(start).getUTCDay() !== 0) return false;
     if (source.metric !== (name === 'github' ? 'contributions' : 'tokens')) return false;
     if (
       name === 'tokscale' &&

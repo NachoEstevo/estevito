@@ -12,8 +12,8 @@ const now = new Date('2026-10-23T15:00:00Z');
 const fetchedAt = now.toISOString();
 const period = periodFor(now);
 const calendar = (overrides = {}) => {
-  const start = '2025-10-19';
-  const length = 370;
+  const start = overrides.start || '2025-10-19';
+  const length = overrides.length || 370;
   const entries = Array.from({ length }, (_, i) => {
     const date = new Date(Date.parse(start + 'T00:00:00Z') + i * 86400000)
       .toISOString()
@@ -37,7 +37,7 @@ const calendar = (overrides = {}) => {
   return (
     '<div data-graph-url="/users/' +
     (overrides.username || 'NachoEstevo') +
-    '/contributions" data-from="2025-10-19 00:00:00 UTC" data-to="2026-10-23 23:59:59 UTC"><h2 id="js-contribution-activity-description">' +
+    '/contributions" data-from="2025-10-19 00:00:00 UTC" data-to="' + (overrides.end || '2026-10-23') + ' 23:59:59 UTC"><h2 id="js-contribution-activity-description">' +
     (overrides.total ?? 4) +
     ' contributions in the last year</h2>' +
     entries.slice(0, overrides.days ?? length).join('') +
@@ -96,6 +96,23 @@ test('GitHub keeps the official annual counts, dates and levels without upstream
   const serialized = JSON.stringify(result);
   for (const omitted of ['"commits":', '"sha":', '<script>', 'private-looking'])
     assert.ok(!serialized.includes(omitted));
+});
+
+test('GitHub Sunday rollover restores only a verified missing first week', async () => {
+  const prior = normalizeGithub(calendar(), fetchedAt);
+  const html = calendar({ start: '2025-10-26', end: '2026-10-25', length: 365, total: 5 });
+  const refresh = github => refreshActivity({ github }, {
+    now: new Date('2026-10-25T12:00:00Z'),
+    fetcher: async () => ({ ok: true, text: async () => html, json: async () => profile([tokens('2026-10-21')]) }),
+  });
+  const { data, failures } = await refresh(prior);
+  assert.equal(failures, 0);
+  assert.equal(data.github.days.length, 372);
+  assert.equal(data.github.total, 5);
+  assert.deepEqual(data.tokscale.period, data.github.period);
+  assert.equal((await refresh({ ...prior, username: 'other' })).failures, 1);
+  assert.equal((await refresh({ ...prior, days: prior.days.slice(1) })).failures, 1);
+  assert.equal((await refresh({ ...prior, days: prior.days.map(day => ({ ...day, count: 0 })) })).failures, 1);
 });
 
 test('GitHub refuses an incomplete, inconsistent or wrong-account calendar', () => {

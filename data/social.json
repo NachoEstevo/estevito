@@ -2,28 +2,28 @@
   "commits": [
     {
       "repo": "NachoEstevo/fushimi-inari-world",
-      "sha": "8d441046075dee78ed7e16a1bf96460ba0990449",
-      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/8d441046075dee78ed7e16a1bf96460ba0990449",
-      "message": "Replace shrine approach placeholders with mapped architecture",
-      "date": "2026-12-01T22:47:43Z"
+      "sha": "8df77e67d21e79b25b666fc0db212ba3fa4da42b",
+      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/8df77e67d21e79b25b666fc0db212ba3fa4da42b",
+      "message": "Refresh the Fushimi Inari walkthrough and retire superseded review captures",
+      "date": "2026-12-18T21:23:08Z"
     },
     {
       "repo": "NachoEstevo/fushimi-inari-world",
-      "sha": "cd25a60eb304b5f71d30cc6032bb379ac811ce2d",
-      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/cd25a60eb304b5f71d30cc6032bb379ac811ce2d",
-      "message": "Restore mountainside altars and detail the food and tea shops",
-      "date": "2026-12-01T21:27:16Z"
+      "sha": "77b9afeb3e949e29927fa776df8a08f07191c824",
+      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/77b9afeb3e949e29927fa776df8a08f07191c824",
+      "message": "Refine Keihan and shrine details, fix handoffs and add voiced Japanese encounters",
+      "date": "2026-12-15T20:29:07Z"
     },
     {
       "repo": "NachoEstevo/fushimi-inari-world",
-      "sha": "520fb78ee8ecc6760dac2a70d4260462e9dfea05",
-      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/520fb78ee8ecc6760dac2a70d4260462e9dfea05",
-      "message": "Keep walking frames flowing during detached shrine preparation",
-      "date": "2026-11-20T00:34:46Z"
+      "sha": "549acb8152099b1d616d2648f5d0bbe981e45322",
+      "url": "https://github.com/NachoEstevo/fushimi-inari-world/commit/549acb8152099b1d616d2648f5d0bbe981e45322",
+      "message": "Fit shop, station and mountain lettering to the physical signboards",
+      "date": "2026-12-14T05:34:56Z"
     }
   ],
-  "costUSD": 54854.2164,
-  "tokenTotal": 108697689417,
+  "costUSD": 58928.6077,
+  "tokenTotal": 116864615047,
   "dailyCosts": [
     {
       "date": "2025-05-06",
@@ -807,7 +807,7 @@
     },
     {
       "date": "2026-07-16",
-      "costUSD": 43.1857
+      "costUSD": 45.1428
     },
     {
       "date": "2026-07-17",
@@ -879,7 +879,7 @@
     },
     {
       "date": "2026-08-03",
-      "costUSD": 136.9955
+      "costUSD": 137.154
     },
     {
       "date": "2026-08-04",
@@ -903,7 +903,7 @@
     },
     {
       "date": "2026-08-14",
-      "costUSD": 1.2398
+      "costUSD": 1.5857
     },
     {
       "date": "2026-08-16",
@@ -951,11 +951,11 @@
     },
     {
       "date": "2026-08-27",
-      "costUSD": 503.9793
+      "costUSD": 519.5049
     },
     {
       "date": "2026-08-28",
-      "costUSD": 178.1657
+      "costUSD": 180.13639999999998
     },
     {
       "date": "2026-08-29",
@@ -967,11 +967,11 @@
     },
     {
       "date": "2026-08-31",
-      "costUSD": 179.5188
+      "costUSD": 179.7228
     },
     {
       "date": "2026-09-01",
-      "costUSD": 167.8013
+      "costUSD": 171.37040000000002
     },
     {
       "date": "2026-09-02",
@@ -983,7 +983,7 @@
     },
     {
       "date": "2026-09-04",
-      "costUSD": 432.3417
+      "costUSD": 435.0609
     },
     {
       "date": "2026-09-05",
@@ -1007,7 +1007,7 @@
     },
     {
       "date": "2026-09-10",
-      "costUSD": 1157.9735
+      "costUSD": 1159.6788
     },
     {
       "date": "2026-09-11",
@@ -1027,7 +1027,7 @@
     },
     {
       "date": "2026-09-15",
-      "costUSD": 992.4407000000001
+      "costUSD": 992.5989
     },
     {
       "date": "2026-09-16",
@@ -1287,7 +1287,7 @@
     },
     {
       "date": "2026-11-19",
-      "costUSD": 832.7239
+      "costUSD": 973.582
     },
     {
       "date": "2026-11-20",
@@ -1311,7 +1311,7 @@
     },
     {
       "date": "2026-11-25",
-      "costUSD": 44.4096
+      "costUSD": 48.6613
     },
     {
       "date": "2026-11-26",
@@ -1335,7 +1335,7 @@
     },
     {
       "date": "2026-12-01",
-      "costUSD": 877.4044
+      "costUSD": 1028.7274
     },
     {
       "date": "2026-12-02",
@@ -1347,7 +1347,43 @@
     },
     {
       "date": "2026-12-04",
-      "costUSD": 26.7076
+      "costUSD": 179.6987
+    },
+    {
+      "date": "2026-12-05",
+      "costUSD": 154.8154
+    },
+    {
+      "date": "2026-12-06",
+      "costUSD": 125.2904
+    },
+    {
+      "date": "2026-12-07",
+      "costUSD": 60.6838
+    },
+    {
+      "date": "2026-12-08",
+      "costUSD": 66.7087
+    },
+    {
+      "date": "2026-12-09",
+      "costUSD": 148.8663
+    },
+    {
+      "date": "2026-12-10",
+      "costUSD": 277.9357
+    },
+    {
+      "date": "2026-12-11",
+      "costUSD": 188.8544
+    },
+    {
+      "date": "2026-12-12",
+      "costUSD": 2277.2257
+    },
+    {
+      "date": "2026-12-13",
+      "costUSD": 296.2734
     }
   ]
 }

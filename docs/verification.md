@@ -6,13 +6,19 @@
 
 During development, isolated DOM checks also covered project open/close, photo lightbox dismissal, bilingual captions, four social profile cards, theme persistence, reduced motion and scroll placement inside the View Transition update. These simulate browser APIs and do not establish visual smoothness.
 
+## Direct rendering — December 20, 2026
+
+The page and expanded projects render directly from HTML. The build excludes the drawing runtime and its styles. Social cards request their images on first hover or keyboard focus. Rely uses a new versioned WebP pair so previous cached screenshots cannot replace the new hero.
+
+The project reader now opens in 580 ms and closes in 460 ms. The avatar uses a soft dissolve. The expanded grid includes Kyoto and YieldOS. Cardo is in the hackathon grid. The older timings below describe previous builds.
+
 ## Local performance pass — October 23, 2026
 
 The production desktop Lighthouse baseline was 79 performance / 100 accessibility / 100 best practices / 100 SEO, with 460 ms TBT and 609 KiB transferred. This is the baseline before these local optimizations, not a score for the changed version.
 
 Project thumbnails now have responsive candidates. Opening a project requests and decodes its original image before the morph. Photo lightbox originals have not been recompressed. Small avatars and marks have separate high-quality thumbnails. Generative uses detached copies of immutable SVG geometry for measurement, avoiding live-layout flushes during tracing; its phases, duration, image sampling and visual effect are unchanged. Award entrance and floating animations run sequentially.
 
-`npm ci && npm run build` regenerates `site.min.css` and `generative.min.js` using a pinned development-only esbuild. The static site still needs no runtime dependencies or application server. Edit the original CSS/JS files, then regenerate; CI checks that the committed outputs match their sources. The upstream Transitions.dev license remains in `vendor/transitions/LICENSE.txt`.
+`npm ci && npm run build` regenerates `site.min.css` and `site.min.js` using a pinned development-only esbuild. The static site still needs no runtime dependencies or application server. Edit the original CSS/JS files, then regenerate; CI checks that the committed outputs match their sources. The upstream Transitions.dev license remains in `vendor/transitions/LICENSE.txt`.
 
 ## Loading and project motion pass — November 11, 2026
 
@@ -34,7 +40,7 @@ Check at 320, 390 and 430 CSS px widths, in both themes:
 
 - No horizontal page overflow; activity calendars scroll within their own panels.
 - Open each project: original image aligns near the top while expanding; close and Escape restore the card.
-- More projects: no content flash before Generative, no duplicated cards.
+- More projects should reverse direction on a second click and keep the hackathon cards in place below the extra grid.
 - Photography: enter/leave gallery, open a photo, tap outside to dismiss; no close button.
 - Updated bamboo/Nara/Bellagio images load; captions switch with ES/EN.
 - Header links and controls remain reachable; hover previews are not required for navigation on touch.

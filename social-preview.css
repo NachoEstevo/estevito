@@ -111,7 +111,7 @@
     transition: none !important;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 410px) {
   .contact-links {
     display: grid;
     grid-template-columns: repeat(5, 36px);
@@ -120,8 +120,5 @@
   .contact-links .email-link {
     grid-column: 1 / -1;
     justify-self: start;
-  }
-  .contact-links .tokens-link {
-    display: inline-grid;
   }
 }

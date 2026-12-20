@@ -1,57 +1,9 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const english = () => document.documentElement.lang === 'en';
-  async function expand(region, open) {
-    region.getAnimations().forEach(animation => animation.cancel());
-    if (open) region.hidden = false;
-    if (!reduced.matches) {
-      const height = region.scrollHeight;
-      const animation = region.animate(
-        open
-          ? [
-              { height: '0px', opacity: 1 },
-              { height: `${height}px`, opacity: 1 },
-            ]
-          : [
-              { height: `${height}px`, opacity: 1 },
-              { height: '0px', opacity: 0 },
-            ],
-        { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' }
-      );
-      await animation.finished.catch(() => {});
-    }
-    region.hidden = !open;
-  }
   const projectsButton = document.querySelector('[data-i18n="allProjects"]');
   const projectsRegion = document.querySelector('#more-projects');
-  const moreGrid = projectsRegion.querySelector('.project-grid');
-  const afterVueltito = [...moreGrid.querySelectorAll('[data-after-vueltito]')];
-  const vocero = moreGrid.querySelector('[data-project="vocero"]').closest('.project');
-  const mobileProjects = matchMedia('(max-width: 600px)');
-  const featuredGrid = projectsRegion.previousElementSibling;
-  const aceleraCard = projectsRegion.querySelector('[data-project="acelera"]').closest('.project');
-  const aceleraPosition = document.createComment('Acelera desktop position');
-  aceleraCard.before(aceleraPosition);
-  function placeAcelera() {
-    if (mobileProjects.matches) featuredGrid.append(aceleraCard);
-    else aceleraPosition.after(aceleraCard);
-  }
-  placeAcelera();
-  mobileProjects.addEventListener('change', async () => {
-    await window.cvProjects?.close();
-    placeAcelera();
-  });
-  let projectsOpen = false,
-    busyProjects = false;
-  const hackathonSection = document.querySelector(
-    '[aria-labelledby="experiments-heading"]'
-  );
-  const vueltito = hackathonSection.querySelector('[data-project="vueltito"]').closest('.project');
-  const additionalCards = [...hackathonSection.querySelectorAll('.project')].map(card => {
-    const marker = document.createComment('project position');
-    card.before(marker);
-    return { card, marker };
-  });
+  let projectsOpen = false;
   projectsButton.setAttribute('role', 'button');
   projectsButton.setAttribute('aria-controls', projectsRegion.id);
   projectsButton.setAttribute('aria-expanded', 'false');
@@ -79,50 +31,35 @@
       ? 'More photographs'
       : 'Más fotografías';
   }
-  function setProjectsOpen(open) {
+  // Keep every section in flow. Reversing the grid transition also reverses
+  // the motion of the content below it, even on a second click mid-transition.
+  function setProjectsOpen(open, smooth) {
     projectsOpen = open;
-    if (open) {
-      moreGrid.append(...additionalCards.map(({ card }) => card), vocero);
-      vueltito.after(...afterVueltito);
-    } else {
-      additionalCards.forEach(({ card, marker }) => marker.after(card));
-    }
-    hackathonSection.hidden = open;
     projectsButton.setAttribute('aria-expanded', String(open));
     labels();
+    if (!smooth || reduced.matches) {
+      projectsRegion.hidden = !open;
+      projectsRegion.inert = !open;
+      return;
+    }
+    if (projectsRegion.hidden) {
+      projectsRegion.hidden = false;
+      // Establish the collapsed track before starting its first transition.
+      void projectsRegion.offsetHeight;
+    }
+    projectsRegion.inert = !open;
+    if (!open) {
+      const transitions = projectsRegion.getAnimations();
+      Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+        if (!projectsOpen) projectsRegion.hidden = true;
+      });
+    }
   }
-  projectsRegion.addEventListener('cv:reveal-project', () => {
-    if (projectsOpen) return;
-    setProjectsOpen(true);
-    projectsRegion.hidden = false;
-  });
+  projectsRegion.addEventListener('cv:reveal-project', () => setProjectsOpen(true, false));
   projectsButton.addEventListener('click', async event => {
     event.preventDefault();
-    if (busyProjects) return;
-    busyProjects = true;
-    try {
-      document.dispatchEvent(new Event('cv:interaction'));
-      await window.cvProjects?.close();
-      setProjectsOpen(!projectsOpen);
-      if (projectsOpen) {
-        projectsRegion.hidden = false;
-        projectsRegion.querySelectorAll('img').forEach(image => {
-          image.loading = 'eager';
-          image.decode().catch(() => {});
-        });
-        // Trace the full-size grid inside its clipping region. The drawing and
-        // height animation start in the same task, before real cards can paint.
-        document.dispatchEvent(
-          new CustomEvent('cv:generate', { detail: {
-            element: moreGrid,
-            parent: projectsRegion,
-          } })
-        );
-      }
-      await expand(projectsRegion, projectsOpen);
-    } finally {
-      busyProjects = false;
-    }
+    await window.cvProjects?.close();
+    setProjectsOpen(!projectsOpen, true);
   });
 
   const photosButton = document.querySelector('[data-i18n="allPhotos"]');
@@ -140,7 +77,6 @@
     busyPhotos = false;
   let returnScroll = 0;
   async function photographyMode(open) {
-    document.dispatchEvent(new Event('cv:interaction'));
     const root = document.documentElement;
     const figures = [...document.querySelectorAll('.photo-strip figure')];
     if (open) returnScroll = window.scrollY;

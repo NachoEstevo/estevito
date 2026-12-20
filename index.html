@@ -3,19 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      // Before first paint: the runtime takes over each visible block without a flash.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('gen-boot');
-        window.cvBootTimer = setTimeout(() => {
-          window.cvBootExpired = true;
-          document.documentElement.classList.remove('gen-boot');
-          document.querySelectorAll('[data-gen-pending]').forEach(el => el.removeAttribute('data-gen-pending'));
-          document.dispatchEvent(new Event('cv:boot-timeout'));
-        }, 4000);
-      }
-    </script>
-    <style>.gen-boot .page { opacity: 0; } [data-gen-pending] { opacity: 0; } @media (prefers-reduced-motion: reduce), print { .gen-boot .page, [data-gen-pending] { opacity: 1; } }</style>
     <meta name="theme-color" content="#fafaf9" />
     <meta
       name="description"
@@ -45,7 +32,6 @@
     <link rel="canonical" href="https://nachoestevo.com/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script src="./site.min.js" defer></script>
-    <script src="./generative.min.js" type="module"></script>
     <title>Ignacio Estevo</title>
     <link rel="stylesheet" href="./site.min.css" />
   </head>
@@ -85,21 +71,24 @@
           </button>
         </div>
         <div class="identity">
-          <a
+          <button
             class="avatar-button"
-            href="./assets/portrait.webp"
+            type="button"
             data-avatar=""
             aria-label="Ver mi avatar de GitHub"
-            title="Otra foto"
-            ><img
-              class="avatar"
-              src="./assets/portrait-thumb.webp"
-              width="56"
-              height="56"
-              alt="Nacho entre luces rojas"
-              fetchpriority="high"
-              data-i18n-alt="portraitAlt"
-          /></a>
+          >
+            <span class="avatar-frame">
+              <img
+                class="avatar"
+                src="./assets/portrait-thumb.webp"
+                width="56"
+                height="56"
+                alt="Nacho entre luces rojas"
+                fetchpriority="high"
+                data-i18n-alt="portraitAlt"
+              />
+            </span>
+          </button>
           <div>
             <h1>Nacho Estevo</h1>
             <p class="location">Buenos Aires, Argentina</p>
@@ -132,10 +121,9 @@
           >
 
           <a
-            class="icon-button social-link linkedin"
+            class="icon-button social-link linkedin" data-social="linkedin"
             href="https://www.linkedin.com/in/ignacio-estevo/"
             aria-label="LinkedIn"
-            title="LinkedIn"
             ><img
               class="brand-icon brand-on-light"
               src="./assets/brand/linkedin.webp"
@@ -149,10 +137,9 @@
               alt=""
           /></a>
           <a
-            class="icon-button social-link"
+            class="icon-button social-link" data-social="github"
             href="https://github.com/NachoEstevo"
             aria-label="GitHub"
-            title="GitHub"
             ><img
               class="brand-icon brand-on-light"
               src="./assets/brand/github.svg"
@@ -166,12 +153,10 @@
               alt=""
           /></a>
           <a
-            class="icon-button social-link tokens-link"
+            class="icon-button social-link tokens-link" data-social="tokscale"
             href="#activity"
             aria-label="Actividad de GitHub y Tokscale"
-            title="Actividad"
             data-i18n-aria-label="activityLink"
-            data-i18n-title="activityTitle"
             ><svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M4 20V10m5 10V4m5 16v-7m5 7V7M2 20h20"></path></svg
           ></a>
@@ -192,35 +177,34 @@
             <span class="pexels-preview" aria-hidden="true">
               <span class="pexels-photo"
                 ><img
-                  data-src="./assets/photo-ameyoko.webp"
-                  width="419"
-                  height="700"
+                  data-src="./assets/social/ameyoko.webp"
+                  width="180"
+                  height="300"
                   alt=""
                   decoding="async"
               /></span>
               <span class="pexels-photo"
                 ><img
-                  data-src="./assets/photo-blossoms.webp"
-                  width="394"
-                  height="700"
+                  data-src="./assets/social/blossoms.webp"
+                  width="180"
+                  height="320"
                   alt=""
                   decoding="async"
               /></span>
               <span class="pexels-photo"
                 ><img
-                  data-src="./assets/photo-bellagio.webp"
-                  width="394"
-                  height="700"
+                  data-src="./assets/social/bellagio.webp"
+                  width="180"
+                  height="270"
                   alt=""
                   decoding="async"
               /></span>
             </span>
           </a>
           <a
-            class="icon-button social-link x-link"
+            class="icon-button social-link x-link" data-social="x"
             href="https://x.com/Nachoestevo"
             aria-label="X — @Nachoestevo"
-            title="X"
           >
             <span class="x-mark" aria-hidden="true"></span>
           </a>
@@ -240,15 +224,15 @@
             >Todos los proyectos</a
           >
         </div>
-        <div class="project-grid">
+        <div class="project-grid featured-grid">
           <article class="project">
             <a class="project-link" href="https://rely.business" data-project="rely"
               ><div class="project-image">
-                <img srcset="./assets/rely-thumb.webp 360w, ./assets/rely.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                  src="./assets/rely-thumb.webp"
-                  alt="Landing de Rely y vista de su panel para empresas"
-                  width="640"
-                  height="400"
+                <img srcset="./assets/rely-home-thumb.webp 360w, ./assets/rely-home.webp 960w" sizes="(max-width: 600px) 38vw, 211px" data-card-sizes="(max-width: 600px) 38vw, 211px"
+                  src="./assets/rely-home-thumb.webp"
+                  alt="Portada de Rely con el arco verde y el selector de piloto automático"
+                  width="960"
+                  height="600"
                   decoding="async"
                   data-i18n-alt="relyAlt"
                 />
@@ -269,7 +253,7 @@
           <article class="project">
             <a class="project-link" href="https://atrae.app" data-project="atrae"
               ><div class="project-image">
-                <img srcset="./assets/atrae-thumb.webp 360w, ./assets/atrae.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                <img srcset="./assets/atrae-thumb.webp 360w, ./assets/atrae.webp 640w" sizes="(max-width: 600px) 38vw, 211px" data-card-sizes="(max-width: 600px) 38vw, 211px"
                   src="./assets/atrae-thumb.webp"
                   alt="Interfaz de Atrae para buscar empresas y contactos"
                   width="640"
@@ -296,166 +280,210 @@
             >
           </article>
           <article class="project">
-            <a
-              class="project-link"
-              href="https://kyoto.nachoestevo.com"
-              data-project="kyoto"
-              ><div class="project-image">
-                <img srcset="./assets/kyoto-thumb.webp 360w, ./assets/kyoto.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                  src="./assets/kyoto-thumb.webp"
-                  alt="Escena 3D de Fushimi Inari, entre árboles y puertas torii"
-                  width="640"
-                  height="400"
-                  decoding="async"
-                  data-i18n-alt="kyotoAlt"
+            <a class="project-link" href="#project-mira" data-project="mira">
+              <div class="project-image">
+                <img
+                  srcset="./assets/mira-thumb.webp 360w, ./assets/mira.webp 960w"
+                  sizes="(max-width: 600px) 38vw, 211px"
+                  data-card-sizes="(max-width: 600px) 38vw, 211px"
+                  src="./assets/mira-thumb.webp"
+                  alt="Portada de Mira con su ojo azul y amarillo"
+                  width="960" height="504" decoding="async" data-i18n-alt="miraAlt"
                 />
               </div>
-              <h3>
-                <img
-                  class="project-brand"
-                  src="./assets/brand/kyoto-mark.webp"
-                  width="18"
-                  height="18"
-                  alt=""
-                />Kyoto
-              </h3></a
-            >
-            <p data-i18n="kyotoDescription">
-              Un paseo entre torii. Una exploración en 3D.
-            </p>
-            <span class="project-note" data-i18n="kyotoNote"
-              >Experimento</span
-            >
+              <h3><img class="project-brand" src="./assets/brand/mira.svg" width="18" height="18" alt="" />Mira</h3>
+            </a>
+            <p data-i18n="miraDescription">Explorá anuncios de Facebook e Instagram.</p>
+            <span class="project-note" data-i18n="miraNote">Biblioteca de anuncios</span>
           </article>
         </div>
-        <div id="more-projects" class="expand-region" hidden>
-          <div class="project-grid more-project-grid">
-          <article class="project">
-            <a class="project-link" href="https://acelera.agency" data-project="acelera">
-              <div class="project-image">
-                <img srcset="./assets/acelera-thumb.webp 360w, ./assets/acelera.webp 960w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" src="./assets/acelera-thumb.webp" width="960" height="600" alt="Landing de Acelera: IA con sentido, donde el negocio lo pide." data-i18n-alt="aceleraProjectAlt" loading="lazy" decoding="async" />
-              </div>
-              <h3>Acelera</h3>
-            </a>
-            <p data-i18n="aceleraProjectDescription">Agencia de desarrollo de software</p>
-            <span class="project-note" data-i18n="aceleraProjectNote">CoFounder</span>
-          </article>
+        <div id="more-projects" class="expand-region" hidden inert>
+          <div class="projects-clip">
+            <div class="project-grid more-project-grid">
+              <article class="project">
+                <a
+                  class="project-link"
+                  href="https://kyoto.nachoestevo.com"
+                  data-project="kyoto"
+                  ><div class="project-image">
+                    <img srcset="./assets/kyoto-thumb.webp 360w, ./assets/kyoto.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/kyoto-thumb.webp"
+                      alt="Escena 3D de Fushimi Inari, entre árboles y puertas torii"
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      data-i18n-alt="kyotoAlt"
+                    />
+                  </div>
+                  <h3>
+                    <img
+                      class="project-brand"
+                      src="./assets/brand/kyoto-mark.webp"
+                      loading="lazy"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />Kyoto
+                  </h3></a
+                >
+                <p data-i18n="kyotoDescription">
+                  Un paseo entre torii. Una exploración en 3D.
+                </p>
+                <span class="project-note" data-i18n="kyotoNote"
+                  >Experimento</span
+                >
+              </article>
+              <article class="project">
+                <a class="project-link" href="https://acelera.agency" data-project="acelera">
+                  <div class="project-image">
+                    <img srcset="./assets/acelera-thumb.webp 360w, ./assets/acelera.webp 960w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" src="./assets/acelera-thumb.webp" width="960" height="600" alt="Landing de Acelera: IA con sentido, donde el negocio lo pide." data-i18n-alt="aceleraProjectAlt" loading="lazy" decoding="async" />
+                  </div>
+                  <h3>Acelera</h3>
+                </a>
+                <p data-i18n="aceleraProjectDescription">Agencia de desarrollo de software</p>
+                <span class="project-note" data-i18n="aceleraProjectNote">CoFounder</span>
+              </article>
 
-            <article class="project">
-              <a class="project-link" href="https://github.com/NachoEstevo/clearline" data-project="clearline">
-                <div class="project-image">
-                  <img
-                    srcset="./assets/clearline-thumb.webp 360w, ./assets/clearline.webp 960w"
-                    sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    src="./assets/clearline-thumb.webp"
-                    width="960"
-                    height="600"
-                    alt="Consola de Clearline con saldos en tres monedas y un formulario de autorización"
-                    data-i18n-alt="clearlineAlt"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>Clearline</h3>
-              </a>
-              <p data-i18n="clearlineDescription">Dos tarjetas, un mismo saldo. ¿Cuál pasa?</p>
-              <span class="project-note">Go · PostgreSQL</span>
-            </article>
-            <article class="project">
-              <a class="project-link" href="https://design.nachoestevo.com" data-project="design-vault">
-                <div class="project-image">
-                  <img srcset="./assets/design-vault-thumb.webp 360w, ./assets/design-vault.webp 960w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" src="./assets/design-vault-thumb.webp" width="960" height="600" alt="Landing de Design Vault" data-i18n-alt="designVaultAlt" loading="lazy" decoding="async" />
-                </div>
-                <h3>Design Vault</h3>
-              </a>
-              <p data-i18n="designVaultDescription">De lo que guardás a lo que construís.</p>
-              <span class="project-note" data-i18n="designVaultNote">Skill de diseño</span>
-            </article>
-            <article class="project">
-              <a
-                class="project-link"
-                href="mailto:igestevo@gmail.com"
-                data-project="vocero"
-              >
-                <div class="project-image">
-                  <img
-                    src="./assets/vocero.webp"
-                    width="960"
-                    height="600"
-                    alt="Vocero — voice workflows"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>Vocero</h3>
-              </a>
-              <p data-i18n="voceroDescription">Flujos de voz para operaciones reales.</p>
-              <span class="project-note">Voice Agents</span>
-            </article>
-            <article class="project" data-after-vueltito>
-              <a class="project-link" href="https://github.com/NachoEstevo/settlement-lab" data-project="settlement-lab">
-                <div class="project-image">
-                  <img
-                    srcset="./assets/settlement-lab-thumb.webp 360w, ./assets/settlement-lab.webp 960w"
-                    sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    src="./assets/settlement-lab-thumb.webp"
-                    width="960"
-                    height="600"
-                    alt="Diagrama de tres bancos con 20 de saldo y pagos de 100 entre ellos"
-                    data-i18n-alt="settlementLabAlt"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>Settlement Lab</h3>
-              </a>
-              <p data-i18n="settlementLabDescription">Liquidación de pagos con liquidez limitada.</p>
-              <span class="project-note">Java · PostgreSQL</span>
-            </article>
-            <article class="project" data-after-vueltito>
-              <a class="project-link" href="https://github.com/NachoEstevo/turntrace" data-project="turntrace">
-                <div class="project-image">
-                  <img
-                    srcset="./assets/turntrace-thumb.webp 360w, ./assets/turntrace.webp 960w"
-                    sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    src="./assets/turntrace-thumb.webp"
-                    width="960"
-                    height="600"
-                    alt="Comparación de la misma llamada con una reserva incorrecta para el martes y otra corregida para el jueves"
-                    data-i18n-alt="turntraceAlt"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>Turntrace</h3>
-              </a>
-              <p data-i18n="turntraceDescription">Reproducí errores de sincronización en agentes de voz.</p>
-              <span class="project-note">TypeScript · CLI</span>
-            </article>
-            <article class="project" data-after-vueltito>
-              <a class="project-link" href="https://github.com/NachoEstevo/audiofx" data-project="audiofx">
-                <div class="project-image">
-                  <img
-                    srcset="./assets/audiofx-thumb.webp 360w, ./assets/audiofx.webp 960w"
-                    sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                    src="./assets/audiofx-thumb.webp"
-                    width="960"
-                    height="600"
-                    alt="AudioFX Studio con una vista previa de audio y un catálogo de efectos"
-                    data-i18n-alt="audiofxAlt"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>AudioFX</h3>
-              </a>
-              <p data-i18n="audiofxDescription">Diseñá un efecto de sonido y llevátelo al render.</p>
-              <span class="project-note">FFmpeg · CLI</span>
-            </article>
+              <article class="project">
+                <a class="project-link" href="https://github.com/NachoEstevo/clearline" data-project="clearline">
+                  <div class="project-image">
+                    <img
+                      srcset="./assets/clearline-thumb.webp 360w, ./assets/clearline.webp 960w"
+                      sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/clearline-thumb.webp"
+                      width="960"
+                      height="600"
+                      alt="Consola de Clearline con saldos en tres monedas y un formulario de autorización"
+                      data-i18n-alt="clearlineAlt"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3>Clearline</h3>
+                </a>
+                <p data-i18n="clearlineDescription">Dos tarjetas, un mismo saldo. ¿Cuál pasa?</p>
+                <span class="project-note">Go · PostgreSQL</span>
+              </article>
+              <article class="project">
+                <a class="project-link" href="https://design.nachoestevo.com" data-project="design-vault">
+                  <div class="project-image">
+                    <img srcset="./assets/design-vault-thumb.webp 360w, ./assets/design-vault.webp 960w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" src="./assets/design-vault-thumb.webp" width="960" height="600" alt="Landing de Design Vault" data-i18n-alt="designVaultAlt" loading="lazy" decoding="async" />
+                  </div>
+                  <h3>Design Vault</h3>
+                </a>
+                <p data-i18n="designVaultDescription">De lo que guardás a lo que construís.</p>
+                <span class="project-note" data-i18n="designVaultNote">Skill de diseño</span>
+              </article>
+              <article class="project">
+                <a
+                  class="project-link"
+                  href="mailto:igestevo@gmail.com"
+                  data-project="vocero"
+                >
+                  <div class="project-image">
+                    <img
+                      src="./assets/vocero.webp"
+                      width="960"
+                      height="600"
+                      alt="Vocero — voice workflows"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3>Vocero</h3>
+                </a>
+                <p data-i18n="voceroDescription">Flujos de voz para operaciones reales.</p>
+                <span class="project-note">Voice Agents</span>
+              </article>
+              <article class="project">
+                <a class="project-link" href="https://github.com/NachoEstevo/settlement-lab" data-project="settlement-lab">
+                  <div class="project-image">
+                    <img
+                      srcset="./assets/settlement-lab-thumb.webp 360w, ./assets/settlement-lab.webp 960w"
+                      sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/settlement-lab-thumb.webp"
+                      width="960"
+                      height="600"
+                      alt="Diagrama de tres bancos con 20 de saldo y pagos de 100 entre ellos"
+                      data-i18n-alt="settlementLabAlt"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3>Settlement Lab</h3>
+                </a>
+                <p data-i18n="settlementLabDescription">Liquidación de pagos con liquidez limitada.</p>
+                <span class="project-note">Java · PostgreSQL</span>
+              </article>
+              <article class="project">
+                <a class="project-link" href="https://github.com/NachoEstevo/turntrace" data-project="turntrace">
+                  <div class="project-image">
+                    <img
+                      srcset="./assets/turntrace-thumb.webp 360w, ./assets/turntrace.webp 960w"
+                      sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/turntrace-thumb.webp"
+                      width="960"
+                      height="600"
+                      alt="Comparación de la misma llamada con una reserva incorrecta para el martes y otra corregida para el jueves"
+                      data-i18n-alt="turntraceAlt"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3>Turntrace</h3>
+                </a>
+                <p data-i18n="turntraceDescription">Reproducí errores de sincronización en agentes de voz.</p>
+                <span class="project-note">TypeScript · CLI</span>
+              </article>
+              <article class="project">
+                <a class="project-link" href="https://github.com/NachoEstevo/audiofx" data-project="audiofx">
+                  <div class="project-image">
+                    <img
+                      srcset="./assets/audiofx-thumb.webp 360w, ./assets/audiofx.webp 960w"
+                      sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/audiofx-thumb.webp"
+                      width="960"
+                      height="600"
+                      alt="AudioFX Studio con una vista previa de audio y un catálogo de efectos"
+                      data-i18n-alt="audiofxAlt"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3>AudioFX</h3>
+                </a>
+                <p data-i18n="audiofxDescription">Diseñá un efecto de sonido y llevátelo al render.</p>
+                <span class="project-note">FFmpeg · CLI</span>
+              </article>
+              <article class="project">
+                <a
+                  class="project-link"
+                  href="https://github.com/platanus-hack/platanus-hack-26-ar-team-10"
+                  data-project="yieldos"
+                  ><div class="project-image">
+                    <img srcset="./assets/yieldos-thumb.webp 360w, ./assets/yieldos.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                      src="./assets/yieldos-thumb.webp"
+                      alt="YieldOS: controles de seguridad para agentes de código"
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      data-i18n-alt="yieldosAlt"
+                    />
+                  </div>
+                  <h3>YieldOS</h3></a
+                >
+                <p data-i18n="yieldosDescription">
+                  Controles de seguridad para agentes de código.
+                </p>
+                <span class="project-note" data-i18n="yieldosNote">Platanus Hack 26</span>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -564,27 +592,26 @@
             >
           </article>
           <article class="project">
-            <a
-              class="project-link"
-              href="https://github.com/platanus-hack/platanus-hack-26-ar-team-10"
-              data-project="yieldos"
-              ><div class="project-image">
-                <img srcset="./assets/yieldos-thumb.webp 360w, ./assets/yieldos.webp 640w" sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px" data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
-                  src="./assets/yieldos-thumb.webp"
-                  alt="YieldOS: controles de seguridad para agentes de código"
-                  width="640"
-                  height="400"
+            <a class="project-link" href="https://cardo.cash/" data-project="cardo">
+              <div class="project-image">
+                <img
+                  srcset="./assets/cardo-thumb.webp 360w, ./assets/cardo.webp 960w"
+                  sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                  data-card-sizes="(max-width: 600px) calc((100vw - 64px) / 2), 328px"
+                  src="./assets/cardo-thumb.webp"
+                  width="960"
+                  height="480"
+                  alt="Valle ilustrado con cactus y montañas de la portada de Cardo"
+                  data-i18n-alt="cardoAlt"
                   loading="lazy"
                   decoding="async"
-                  data-i18n-alt="yieldosAlt"
                 />
+                <span class="cardo-wordmark" aria-hidden="true">cardo</span>
               </div>
-              <h3>YieldOS</h3></a
-            >
-            <p data-i18n="yieldosDescription">
-              Controles de seguridad para agentes de código.
-            </p>
-            <span class="project-note" data-i18n="yieldosNote">Platanus Hack 26</span>
+              <h3>Cardo</h3>
+            </a>
+            <p data-i18n="cardoDescription">Armamos una fintech en dos días.</p>
+            <span class="project-note" data-i18n="cardoNote">Hackathon de Cardano</span>
           </article>
         </div>
       </section>
@@ -710,8 +737,8 @@
         </div>
         <p class="section-copy">
           <span data-i18n="photosIntro">Lugares, luces y detalles que me hacen frenar un momento.</span>
-          <a class="quiet-link" href="https://www.pexels.com/@nachoestevo/" target="_blank" rel="noopener noreferrer">Pexels</a> ·
-          <a class="quiet-link" href="https://unsplash.com/@nachoestevo/" target="_blank" rel="noopener noreferrer">Unsplash</a>
+          <a class="quiet-link" data-social="pexels" href="https://www.pexels.com/@nachoestevo/" target="_blank" rel="noopener noreferrer">Pexels</a> ·
+          <a class="quiet-link" data-social="unsplash" href="https://unsplash.com/@nachoestevo/" target="_blank" rel="noopener noreferrer">Unsplash</a>
         </p>
         <div class="photo-strip">
           <figure>

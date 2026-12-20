@@ -18,6 +18,7 @@
   --blue-3: #789dc5;
   --blue-4: #486f9b;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-layout: cubic-bezier(.38, 0, .18, 1);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -46,6 +47,7 @@
   box-sizing: border-box;
 }
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 40px;
 }
@@ -134,15 +136,54 @@ img {
   background: none;
   border: 0;
   padding: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   flex: 0 0 auto;
 }
-.avatar {
+.avatar-frame {
+  position: relative;
+  display: block;
   width: 56px;
   height: 56px;
-  border-radius: 10px;
+  border-radius: inherit;
+  overflow: hidden;
+  isolation: isolate;
+}
+.avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 42%;
+}
+.avatar-alternate {
+  opacity: 0;
+}
+.avatar-button[data-alternate] .avatar-alternate {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-frame {
+    transition: transform 320ms var(--ease);
+  }
+  .avatar-button:active .avatar-frame {
+    transform: scale(.96);
+    transition-duration: 110ms;
+  }
+  /* Keep the portrait opaque underneath as focus moves between the two shots. */
+  .avatar {
+    transition: transform 820ms var(--ease-layout), filter 680ms var(--ease-layout),
+      opacity 620ms cubic-bezier(.42, 0, .32, 1);
+  }
+  .avatar-alternate,
+  .avatar-button[data-alternate] .avatar:first-child {
+    transform: scale(1.09);
+    filter: blur(2.5px);
+  }
+  .avatar-button[data-alternate] .avatar-alternate {
+    transform: none;
+    filter: none;
+  }
 }
 h1 {
   font-size: 23px;
@@ -198,12 +239,6 @@ h1 {
   color: var(--ink);
   transition: background 180ms ease, transform 220ms var(--ease);
 }
-.icon-button:hover {
-  transform: translateY(-2px);
-}
-.icon-button:active {
-  transform: translateY(0);
-}
 .icon-button svg {
   width: 17px;
   height: 17px;
@@ -244,8 +279,13 @@ h2 {
   font-size: 12px;
   color: var(--muted);
 }
-.quiet-link:hover {
-  text-decoration: underline;
+.quiet-link {
+  text-decoration: underline transparent;
+  transition: color 200ms ease, text-decoration-color 260ms ease;
+}
+.quiet-link:hover,
+.quiet-link:focus-visible {
+  text-decoration-color: currentColor;
 }
 .project-grid {
   display: grid;
@@ -265,10 +305,6 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 500ms var(--ease);
-}
-.project-link:hover .project-image > img {
-  transform: scale(1.04);
 }
 .project-link:focus-visible {
   display: block;
@@ -476,6 +512,31 @@ h2 {
 .photo-dialog::backdrop {
   background: rgb(0 0 0 / 0.78);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-dialog,
+  .photo-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 180ms ease-out, transform 240ms var(--ease),
+      display 240ms allow-discrete, overlay 240ms allow-discrete;
+  }
+  .photo-dialog {
+    transform: translateY(6px) scale(.99);
+  }
+  .photo-dialog[open],
+  .photo-dialog[open]::backdrop {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .photo-dialog[open],
+    .photo-dialog[open]::backdrop {
+      opacity: 0;
+    }
+    .photo-dialog[open] {
+      transform: translateY(10px) scale(.985);
+    }
+  }
+}
 .photo-dialog figure img {
   width: auto;
   height: auto;
@@ -507,6 +568,24 @@ body:has(dialog[open]) {
   .project-grid {
     gap: 26px 17px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .featured-grid .project:not(.project--open) {
+    position: relative;
+    padding-left: calc(38% + 14px);
+    min-height: calc((100vw - 40px) * .38 / 1.6);
+  }
+  .featured-grid .project:not(.project--open) .project-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38%;
+  }
+  .featured-grid .project h3 {
+    margin-top: 0;
   }
   .section-heading {
     gap: 12px;
@@ -545,12 +624,6 @@ body:has(dialog[open]) {
 @media (max-width: 360px) {
   .page {
     width: calc(100% - 32px);
-  }
-  .contact-links {
-    gap: 6px;
-  }
-  .tokens-link {
-    display: none;
   }
   .photo-strip {
     gap: 8px;
@@ -830,6 +903,26 @@ body:has(dialog[open]) {
   width: 56px;
   height: 56px;
   object-fit: contain;
+}
+.project-link[data-project='mira'] .project-image > img {
+  object-fit: contain;
+  background: #f7f6fc;
+}
+.project-link[data-project='cardo'] .project-image {
+  container-type: inline-size;
+}
+.cardo-wordmark {
+  position: absolute;
+  inset: auto 0 58%;
+  color: #fffefa;
+  font: 900 26cqw/.85 'Arial Black', sans-serif;
+  letter-spacing: -.075em;
+  text-align: center;
+  transform: scaleY(.82);
+  transform-origin: bottom;
+  text-shadow: 0 .012em .06em rgb(23 73 156 / .18);
+  mask-image: linear-gradient(black 70%, transparent);
+  pointer-events: none;
 }
 .hackathon-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
